@@ -1,0 +1,4 @@
+<section class="summary-card" [class.summary-card--income]="tone() === 'income'" [class.summary-card--expense]="tone() === 'expense'">
+  <div class="summary-card__label">{{ label() }}</div>
+  <div class="summary-card__value">{{ value() | currencyMyr }}</div>
+</section>

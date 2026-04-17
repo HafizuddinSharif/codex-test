@@ -1,0 +1,37 @@
+@import '@angular/material/prebuilt-themes/azure-blue.css';
+
+:root {
+  --ft-bg: linear-gradient(180deg, #f7f1e6 0%, #f5efe3 40%, #efe5d5 100%);
+  --ft-ink: #1d1b17;
+  --ft-muted: #6a6258;
+  --ft-panel: rgba(255, 251, 245, 0.86);
+  --ft-line: rgba(61, 47, 27, 0.12);
+  --ft-accent: #0f766e;
+  --ft-accent-soft: rgba(15, 118, 110, 0.12);
+  --ft-expense: #c2410c;
+  --ft-expense-soft: rgba(194, 65, 12, 0.12);
+  --ft-income: #15803d;
+  --ft-shadow: 0 24px 60px rgba(68, 50, 27, 0.12);
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ft-ink);
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  background:
+    radial-gradient(circle at top left, rgba(21, 128, 61, 0.12), transparent 26%),
+    radial-gradient(circle at top right, rgba(194, 65, 12, 0.12), transparent 24%),
+    var(--ft-bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}

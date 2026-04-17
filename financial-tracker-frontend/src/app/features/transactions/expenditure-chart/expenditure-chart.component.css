@@ -1,0 +1,31 @@
+.chart-card {
+  padding: 22px;
+  border-radius: 24px;
+  background: var(--ft-panel);
+  border: 1px solid var(--ft-line);
+  box-shadow: var(--ft-shadow);
+}
+
+.chart-card__header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.chart-card__header p {
+  margin: 6px 0 0;
+  color: var(--ft-muted);
+}
+
+.chart-card__canvas {
+  height: 320px;
+  margin-top: 16px;
+}
+
+.chart-card__empty {
+  margin-top: 16px;
+  padding: 28px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.56);
+  color: var(--ft-muted);
+  text-align: center;
+}

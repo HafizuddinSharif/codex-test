@@ -1,0 +1,68 @@
+<section class="page">
+  <div class="page__hero">
+    <div>
+      <p class="page__eyebrow">Daily Ledger</p>
+      <h1>Transactions</h1>
+      <p class="page__copy">Track movement in and out of your account with a clean running overview.</p>
+    </div>
+    <button mat-flat-button routerLink="/transactions/new">Add Transaction</button>
+  </div>
+
+  @if (isLoading()) {
+    <div class="state state--center">
+      <mat-spinner diameter="40"></mat-spinner>
+    </div>
+  } @else if (error()) {
+    <div class="state">{{ error() }}</div>
+  } @else {
+    <div class="summary-grid">
+      <app-summary-card label="Balance" [value]="balance()" />
+      <app-summary-card label="Income" [value]="totalIncome()" tone="income" />
+      <app-summary-card label="Expense" [value]="totalExpense()" tone="expense" />
+    </div>
+
+    <app-expenditure-chart [dailyExpenditure]="dailyExpenditure()" />
+
+    @if (transactions().length) {
+      <section class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Type</th>
+              <th>Amount</th>
+              <th class="actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (transaction of transactions(); track transaction.id) {
+              <tr (click)="goToDetail(transaction.id)">
+                <td>{{ transaction.date | date: 'dd MMM yyyy' }}</td>
+                <td>{{ transaction.title }}</td>
+                <td>{{ transaction.category }}</td>
+                <td>
+                  <span class="badge" [ngClass]="transaction.type === 'INCOME' ? 'badge--income' : 'badge--expense'">
+                    {{ transaction.type }}
+                  </span>
+                </td>
+                <td>{{ transaction.amount | currencyMyr }}</td>
+                <td class="actions">
+                  <button mat-button (click)="goToEdit($event, transaction.id)">Edit</button>
+                  <button mat-button color="warn" (click)="confirmDelete($event, transaction)">Delete</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </section>
+    } @else {
+      <section class="state">
+        <h2>No transactions yet</h2>
+        <p>Start with your first entry to build the ledger.</p>
+        <button mat-flat-button routerLink="/transactions/new">Add Transaction</button>
+      </section>
+    }
+  }
+</section>

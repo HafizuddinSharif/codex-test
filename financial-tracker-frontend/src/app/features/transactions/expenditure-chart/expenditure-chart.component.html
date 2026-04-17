@@ -1,0 +1,14 @@
+<section class="chart-card">
+  <div class="chart-card__header">
+    <h2>Expenditure by Day</h2>
+    <p>Last 30-day activity, grouped by date.</p>
+  </div>
+
+  @if (dailyExpenditure().length) {
+    <div class="chart-card__canvas">
+      <canvas baseChart [data]="chartData()" [options]="chartOptions" [type]="'bar'"></canvas>
+    </div>
+  } @else {
+    <div class="chart-card__empty">No expenditure data to display</div>
+  }
+</section>

@@ -1,0 +1,42 @@
+@if (isLoading()) {
+  <section class="state">Loading transaction...</section>
+} @else if (notFound()) {
+  <section class="state">
+    <h1>Transaction not found</h1>
+    <a mat-button routerLink="/transactions">Back to list</a>
+  </section>
+} @else if (transaction(); as item) {
+  <section class="detail-card">
+    <div class="detail-card__header">
+      <div>
+        <a class="detail-card__back" routerLink="/transactions">Back to transactions</a>
+        <h1>{{ item.title }}</h1>
+        <p>{{ item.category }} · {{ item.type }} · {{ item.date | date: 'dd MMM yyyy' }}</p>
+      </div>
+
+      <div class="detail-card__actions">
+        <button mat-button (click)="goToEdit()">Edit</button>
+        <button mat-flat-button color="warn" (click)="confirmDelete()">Delete</button>
+      </div>
+    </div>
+
+    <div class="detail-grid">
+      <div>
+        <span>Amount</span>
+        <strong>{{ item.amount | currencyMyr }}</strong>
+      </div>
+      <div>
+        <span>Created</span>
+        <strong>{{ item.createdAt | date: 'dd MMM yyyy, HH:mm' }}</strong>
+      </div>
+      <div>
+        <span>Updated</span>
+        <strong>{{ item.updatedAt | date: 'dd MMM yyyy, HH:mm' }}</strong>
+      </div>
+      <div>
+        <span>Note</span>
+        <strong>{{ item.note || 'No note added' }}</strong>
+      </div>
+    </div>
+  </section>
+}
